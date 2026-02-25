@@ -115,9 +115,5 @@ Automate model refresh via:
 
 ---
 
-## 📬 Contact
 
-Created by **Amin Sokhanvar**  
-Email: [am.s401@yahoo.com](mailto:am.s401@yahoo.com)
 
-Portfolio: https://github.com/arian401
