@@ -1,92 +1,123 @@
-# E-Commerce-Churn-prediction-pipeline-system
-Real-time customer churn prediction system with Streamlit frontend, Flask backend, Hugging Face ML deployment, batch scoring, and automated retention email triggers.# 🛒 Real-Time Customer Churn Prediction System
+---
+title: Customer Churn Prediction API
+emoji: 🔁
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
-An end-to-end machine learning system that predicts e-commerce customer churn in real-time and automatically triggers retention emails for high-risk users.
+# 🛒 Customer Churn Prediction System
 
-This project demonstrates full ML lifecycle implementation including training, deployment, real-time inference, batch scoring, and automated business actions.
+A full-stack machine learning project that predicts e-commerce customer churn, powered by:
+
+-  FastAPI + Hugging Face Spaces (for real-time scoring)
+-  Streamlit (for interactive frontend)
+-  GitHub Actions (for scheduled batch predictions)
+-  Flask (for local backend simulation)
+-  Email alerts (for retention campaigns)
+
+## 🌐 Live Demos
+
+- **API**: https://arian401-eshop-churnpredictor.hf.space/docs
+- **Streamlit UI**: https://eshop-churn.streamlit.app/
+- **GitHub Repo**: https://github.com/arian401/eShop-Churn-Streamlit
+- **Video Demonstration**: https://youtu.be/IZ1S6xL_YxI
 
 ---
 
-## 🚀 Live Architecture
+## Project Structure
 
-User Interaction  
-⬇  
-Streamlit Frontend  
-⬇  
-Flask Backend (Business Logic)  
-⬇  
-Hugging Face Deployed ML Model  
-⬇  
-Automated Retention Email  
-
----
-
-## 🔥 Key Features
-
-- ✅ Real-time churn prediction
-- ✅ Streamlit interactive frontend
-- ✅ Flask backend API
-- ✅ Hugging Face model deployment
-- ✅ Automated retention email trigger
-- ✅ Batch scoring via CSV upload
-- ✅ Scheduled batch prediction (GitHub Actions ready)
-- ✅ Secure environment variable management
-- ✅ Docker-ready structure
+```
+eShop-Churn-Streamlit/
+├── app.py                 # Streamlit app (single + batch input)
+├── batch_predict.py       # GitHub Actions batch prediction script
+├── stub_backend.py        # Local simulation using Flask + SMTP
+├── .env.example           # Template for local credentials
+├── data/
+│   └── customers_latest.csv
+├── reports/
+│   └── (output CSVs from GitHub workflow)
+├── models/
+│   └── churn_model.pkl, scaler.pkl, numeric_columns.json
+├── .github/workflows/
+│   └── batch.yml          # Scheduled job (daily or weekly)
+```
 
 ---
 
-## 🧠 ML Model Details
+## Local Testing (Flask Backend)
 
-- Model: RandomForestClassifier
-- Features (11 behavioral metrics):
-  - tenure_months
-  - total_spent
-  - avg_purchase_frequency
-  - avg_order_value
-  - days_since_last_purchase
-  - percentage_returns
-  - complaint_count
-  - loyalty_program_member
-  - page_views_last_30d
-  - cart_abandon_rate
-  - discount_used_last_6m
-- Scaler: StandardScaler
-- Deployment: Hugging Face Spaces (FastAPI)
+You can simulate a customer login event and trigger a real API call + email:
 
----
+```bash
+cd /path/to/API-Backend
+export FLASK_APP=stub_backend
+flask run
+```
 
-## 📂 Project Structure
-eShop-Churn-Pipeline/
-│
-├── app.py # Streamlit frontend
-├── stub_backend.py # Flask backend API
-├── batch_predict.py # Batch scoring script
-├── train_and_export.py # Model training pipeline
-├── models/ # Saved model artifacts
-├── data/ # Sample dataset
----
+Then in another terminal:
 
-## 🟢 Real-Time Inference Flow
+```bash
+curl -X POST http://127.0.0.1:5000/simulate-login
+```
 
-1. User enters customer data in Streamlit
-2. Streamlit sends JSON to Flask backend
-3. Flask calls Hugging Face ML API
-4. Model returns churn prediction
-5. If high risk → automated retention email sent
-6. Result displayed instantly in UI
+Expected output: `{"action":"High risk; Email sent"}` or `{"action":"Low risk; No action"}`  
+Emails are sent to the address configured in `.env`.
 
 ---
 
-## 📊 Batch Scoring
+##  Streamlit Frontend
 
-- Upload CSV with multiple customers
-- Each row is scored via backend
-- Predictions appended to dataset
-- Download updated results
-- Can be automated via GitHub Actions
+Supports:
+
+- 📥 Manual entry for one customer
+- 📤 CSV upload for batch predictions
+- ✅ Hosted on Streamlit Cloud
 
 ---
 
+## 🔁 GitHub Actions
 
+This project includes a scheduled workflow that:
 
+- Pulls the latest customer dataset
+- Scores all rows using your HF API
+- Saves a report of high-risk customers
+- Emails the CSV to your marketing team
 
+To configure your own email alerts, create GitHub repo secrets:
+
+```
+SMTP_USERNAME=youremail@gmail.com
+SMTP_PASSWORD=your_app_password
+```
+
+---
+
+##  Model Details
+
+- **Features used (11)**: tenure, spend, frequency, recency, return rate, complaints, loyalty status, engagement, cart abandon rate, discount usage.
+- **Model**: RandomForestClassifier
+- **Scaler**: StandardScaler
+- **Training script**: `train_and_export.py`
+- **Deployment**: Docker runtime on Hugging Face Spaces
+
+---
+
+##  Weekly Retraining (optional)
+
+Automate model refresh via:
+
+- `train_and_export.py` script
+- Push updated `.pkl` files to HF repo or GitHub (Render will auto-deploy)
+
+---
+
+## 📬 Contact
+
+Created by **Amin Sokhanvar**  
+Email: [am.s401@yahoo.com](mailto:am.s401@yahoo.com)
+
+Portfolio: https://github.com/arian401

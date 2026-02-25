@@ -1,0 +1,6 @@
+streamlit>=1.30
+requests>=2.31
+pandas>=2.2
+uvicorn[standard]==0.34.2
+
+
